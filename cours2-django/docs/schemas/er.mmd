@@ -1,0 +1,26 @@
+erDiagram
+  AUTEUR ||--o{ LIVRE : "écrit"
+  CATEGORIE ||--o{ LIVRE : "classe"
+  LIVRE ||--o{ EMPRUNT : "fait l'objet de"
+  MEMBRE ||--o{ EMPRUNT : "effectue"
+  AUTEUR { int id PK
+    string nom
+    string prenom }
+  CATEGORIE { int id PK
+    string nom UK }
+  LIVRE { int id PK
+    string titre
+    string isbn UK
+    int annee
+    int exemplaires
+    int auteur_id FK
+    int categorie_id FK }
+  MEMBRE { int id PK
+    string nom
+    string prenom
+    string email UK }
+  EMPRUNT { int id PK
+    int livre_id FK
+    int membre_id FK
+    date date_emprunt
+    date date_retour }

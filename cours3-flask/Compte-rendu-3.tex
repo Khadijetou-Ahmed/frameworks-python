@@ -1,0 +1,686 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Termes}
+  \setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{french}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{TeX Gyre Termes}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+% Préambule commun aux comptes rendus (compilation : XeLaTeX)
+% >>> Modifier ici le nom de l'étudiant <<<
+\newcommand{\etudiant}{Khadijetou Ahmed}
+\newcommand{\matricule}{C21293}
+
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{fvextra}
+\usepackage{newunicodechar}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{×}{\ensuremath{\times}}
+
+% Code : retour à la ligne automatique, taille réduite
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\footnotesize,frame=single,rulecolor=\color{gray!50},framesep=3pt}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+
+% Images : largeur et hauteur maximales
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.5\textheight 0.5\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\captionsetup{font=small,labelfont=bf}
+
+% Tableaux : interligne aéré, police réduite
+\renewcommand{\arraystretch}{1.25}
+\AtBeginEnvironment{longtable}{\small}
+
+% Titres de sections
+\titleformat{\section}{\Large\bfseries\color{blue!40!black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue!40!black}}{\thesubsection}{0.8em}{}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Introduction aux frameworks Python}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Gestion des salles de cours avec Flask et Flask-RESTful},
+  pdfauthor={Université de Nouakchott},
+  pdflang={fr},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large\bfseries Université de Nouakchott\par}
+{\large Faculté des Sciences et Techniques\par}
+{\large Département d'Informatique\par}
+\vspace{0.6cm}
+{\large Master Systèmes d'Information\par}
+{Année universitaire 2026-2027\par}
+\vspace{2cm}
+\rule{\linewidth}{0.8pt}\par\vspace{0.5cm}
+{\Large\bfseries Introduction aux frameworks Python\par}
+\vspace{0.4cm}
+{\huge\bfseries Compte rendu 3\par}
+\vspace{0.6cm}
+{\LARGE Gestion des salles de cours avec Flask et Flask-RESTful\par}
+\vspace{0.4cm}
+{\large\itshape Cours 3 : Flask et les microframeworks web\par}
+\vspace{0.5cm}\rule{\linewidth}{0.8pt}\par
+\vfill
+\begin{tabular}{rl}
+\textbf{Réalisé par :} & \etudiant \\[0.4cm]
+\textbf{Matricule :} & \matricule \\[0.4cm]
+\textbf{Enseignant :} & Dr Cheikh Ahmed Telmoud \\[0.4cm]
+\textbf{Date :} & Décembre 2026 \\
+\end{tabular}
+\vspace{1.5cm}
+\end{titlepage}
+\pagenumbering{roman}
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\newpage
+\pagenumbering{arabic}
+
+\hypertarget{ruxe9sumuxe9}{%
+\section*{Résumé}\label{ruxe9sumuxe9}}
+\addcontentsline{toc}{section}{Résumé}
+
+Ce compte rendu présente une petite application de gestion des salles de
+cours réalisée avec Flask. L'application propose une interface web de
+consultation (pages HTML générées avec Jinja) et une API REST complète
+(Flask-RESTful) permettant de lister, consulter, créer, modifier et
+supprimer des salles. Les données sont stockées dans une base SQLite via
+SQLAlchemy. La validation des données et les règles métier sont isolées
+dans un module dédié, et l'application est testée par 13 tests
+automatisés. Le rapport décrit le besoin, l'architecture, les choix
+techniques justifiés, les routes, des exemples de requêtes et de
+réponses réellement exécutés, ainsi que les limites de la solution.
+
+\textbf{Mots-clés} : Flask, Blueprint, Flask-RESTful, API REST,
+SQLAlchemy, validation, tests.
+
+\hypertarget{introduction}{%
+\section*{Introduction}\label{introduction}}
+\addcontentsline{toc}{section}{Introduction}
+
+Le cours 3 présente Flask comme un microframework WSGI léger et
+extensible : il fournit le routage, l'objet requête/réponse et le moteur
+de templates, et laisse le développeur choisir les autres composants
+(base de données, validation, extensions d'API).
+
+\textbf{Objectif.} Créer une application de gestion des salles de cours
+avec Flask, puis exposer une ressource \texttt{/api/salles} avec
+Flask-RESTful.
+
+\textbf{Travail réalisé} (selon les consignes) : définition du besoin et
+des règles métier ; application organisée en modules avec des Blueprints
+; consultation des salles en interface web ; API permettant de lister,
+consulter et créer une salle, complétée par la modification et la
+suppression ; tests des endpoints.
+
+\textbf{Environnement.} Python 3.13, Flask 3.1, Flask-SQLAlchemy 3.1,
+Flask-RESTful 0.3.10, pytest. Les données sont fictives.
+
+\textbf{Plan.} Besoin et règles métier, architecture, choix techniques,
+routes et méthodes, exemples de requêtes et captures, tests, limites,
+conclusion, références.
+
+\hypertarget{besoin-et-ruxe8gles-muxe9tier}{%
+\section{Besoin et règles métier}\label{besoin-et-ruxe8gles-muxe9tier}}
+
+\textbf{Besoin.} La faculté veut consulter les salles de cours, leur
+capacité, leurs équipements et leur disponibilité.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.7500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Champ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contrainte
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{code} & unique ; une lettre majuscule suivie de 2 ou 3 chiffres
+(ex. \texttt{A101}) \\
+\texttt{batiment} & texte de 1 à 50 caractères \\
+\texttt{capacite} & entier de 1 à 500 \\
+\texttt{equipements} & liste de textes non vides (optionnelle) \\
+\texttt{statut} & \texttt{disponible} (par défaut), \texttt{reservee} ou
+\texttt{maintenance} \\
+\end{longtable}
+
+\textbf{Règles métier.}
+
+\begin{itemize}
+\tightlist
+\item
+  Le code d'une salle est unique (conflit : 409).
+\item
+  Une salle \textbf{réservée} ne peut pas être supprimée (conflit :
+  409).
+\item
+  Les champs inconnus sont refusés, ce qui évite d'enregistrer des
+  données non prévues.
+\end{itemize}
+
+\hypertarget{architecture}{%
+\section{Architecture}\label{architecture}}
+
+\begin{verbatim}
+run.py                # point d'entrée (développement) + données fictives
+app/
+├── __init__.py       # create_app() : fabrique d'application
+├── models.py         # modèle SQLAlchemy Salle
+├── services.py       # validation et règles métier (hors des routes)
+├── web/              # Blueprint "salles" : pages HTML (Jinja)
+├── api/              # Blueprint "api" : ressources Flask-RESTful
+├── templates/        # base.html, liste.html, detail.html
+└── static/style.css
+tests/test_api.py     # 13 tests (pytest)
+\end{verbatim}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Responsabilité
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{app/\_\_init\_\_.py} & Fabrique \texttt{create\_app()} :
+configuration, initialisation de la base, enregistrement des deux
+Blueprints (l'API avec le préfixe \texttt{/api}). \\
+\texttt{models.py} & Modèle \texttt{Salle} (colonnes, méthode
+\texttt{to\_dict()} qui produit la représentation JSON). \\
+\texttt{services.py} & Fonction \texttt{valider()}, contrôle d'unicité
+du code, règle de suppression, données de démonstration. \\
+\texttt{web/} & Pages HTML : liste filtrable par bâtiment, détail d'une
+salle. \\
+\texttt{api/} & Classes \texttt{SalleListe} et \texttt{SalleDetail} (une
+classe par endpoint). \\
+\end{longtable}
+
+\textbf{Flux d'une requête API} : la requête arrive sur le Blueprint
+\texttt{api} ; la méthode de la ressource (par exemple \texttt{post})
+appelle \texttt{valider()} ; en cas d'erreur elle renvoie 422 ; sinon
+elle vérifie l'unicité du code (409), enregistre via SQLAlchemy et
+renvoie 201 avec la salle créée.
+
+\hypertarget{choix-techniques-justifiuxe9s}{%
+\section{Choix techniques
+justifiés}\label{choix-techniques-justifiuxe9s}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Choix
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justification
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Blueprints} (\texttt{salles} et \texttt{api}) & Séparent
+l'interface web de l'API et permettent le préfixe \texttt{/api} sans
+mélanger les routes. Recommandé par le cours pour modulariser sans
+imposer une architecture complète. \\
+\textbf{Application factory} (\texttt{create\_app}) & Permet de créer
+une application de test avec une base en mémoire, donc des tests
+indépendants. \\
+\textbf{SQLAlchemy + SQLite} & Flask n'a pas d'ORM intégré. SQLite
+suffit au volume (quelques centaines de salles) et ne demande aucun
+serveur. Passer à PostgreSQL ne nécessite que de changer l'URI de
+connexion. \\
+\textbf{Flask-RESTful} & Une classe de ressource par endpoint, avec une
+méthode par verbe HTTP (\texttt{get}, \texttt{post}, \texttt{put},
+\texttt{patch}, \texttt{delete}) : le code reflète directement la notion
+de ressource REST. \\
+\textbf{Validation dans \texttt{services.py}} & L'interface
+\texttt{reqparse} de Flask-RESTful est dépréciée (point de vigilance du
+cours). La validation manuelle reste simple, testable et indépendante
+des routes. \\
+\textbf{Format d'erreur unique}
+\texttt{\{"erreur":\ ...,\ "details":\ ...\}} & Les clients de l'API
+traitent toutes les erreurs de la même manière. \\
+\textbf{Codes de statut précis} (201, 204, 404, 409, 422) & Le client
+distingue une ressource absente, un conflit de données et une donnée
+invalide. \\
+\end{longtable}
+
+\hypertarget{routes-et-muxe9thodes}{%
+\section{Routes et méthodes}\label{routes-et-muxe9thodes}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0741}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2593}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3704}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0741}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2222}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Méthode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Succès
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Erreurs
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+GET & \texttt{/} & Redirige vers la liste & 302 & \\
+GET & \texttt{/salles} & Liste HTML (filtre \texttt{?batiment=}) & 200
+& \\
+GET & \texttt{/salles/\textless{}id\textgreater{}} & Détail HTML & 200 &
+404 \\
+GET & \texttt{/api/salles} & Collection (filtres \texttt{batiment},
+\texttt{statut}, \texttt{capacite\_min}) & 200 & 422 \\
+POST & \texttt{/api/salles} & Créer une salle & 201 & 409, 422 \\
+GET & \texttt{/api/salles/\textless{}id\textgreater{}} & Consulter & 200
+& 404 \\
+PUT & \texttt{/api/salles/\textless{}id\textgreater{}} & Remplacer
+entièrement & 200 & 404, 409, 422 \\
+PATCH & \texttt{/api/salles/\textless{}id\textgreater{}} & Modifier
+partiellement & 200 & 404, 409, 422 \\
+DELETE & \texttt{/api/salles/\textless{}id\textgreater{}} & Supprimer &
+204 & 404, 409 \\
+\end{longtable}
+
+\textbf{Différence entre PUT et PATCH.} \texttt{PUT} remplace la salle :
+les champs obligatoires doivent être fournis et les champs optionnels
+absents reprennent leur valeur par défaut. \texttt{PATCH} ne modifie que
+les champs envoyés.
+
+\hypertarget{lancement}{%
+\section{Lancement}\label{lancement}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ cours3{-}flask}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ venv venv}
+\BuiltInTok{source}\NormalTok{ venv/bin/activate          }\CommentTok{\# Windows : venv\textbackslash{}Scripts\textbackslash{}activate}
+\ExtensionTok{pip}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ requirements.txt}
+\ExtensionTok{python}\NormalTok{ run.py}
+\end{Highlighting}
+\end{Shaded}
+
+Interface web : \url{http://127.0.0.1:5000/salles} -- API :
+\url{http://127.0.0.1:5000/api/salles} -- Tests : \texttt{pytest\ -v}.
+
+Sous Windows PowerShell, \texttt{curl} est un alias de
+\texttt{Invoke-WebRequest} : utiliser \texttt{curl.exe} ou
+\texttt{Invoke-RestMethod}.
+
+\hypertarget{exemples-de-requuxeates-et-de-ruxe9ponses}{%
+\section{Exemples de requêtes et de
+réponses}\label{exemples-de-requuxeates-et-de-ruxe9ponses}}
+
+Les réponses ci-dessous ont été obtenues en exécutant l'application avec
+les données de démonstration.
+
+\textbf{Consulter une salle} : \texttt{GET\ /api/salles/1}
+
+\begin{verbatim}
+200 OK
+{"id": 1, "code": "A101", "batiment": "Bâtiment A", "capacite": 40,
+ "equipements": ["Projecteur", "Tableau blanc"], "statut": "disponible"}
+\end{verbatim}
+
+\textbf{Filtrer} :
+\texttt{GET\ /api/salles?statut=disponible\&capacite\_min=50} renvoie
+200 avec la seule salle B201 (120 places).
+
+\textbf{Créer une salle} : \texttt{POST\ /api/salles} avec
+\texttt{\{"code":"C301","batiment":"Bâtiment\ C","capacite":50\}}
+
+\begin{verbatim}
+201 Created
+{"id": 5, "code": "C301", "batiment": "Bâtiment C", "capacite": 50,
+ "equipements": [], "statut": "disponible"}
+\end{verbatim}
+
+\textbf{Donnée invalide} : même requête avec \texttt{"capacite":\ 0}
+
+\begin{verbatim}
+422 Unprocessable Entity
+{"erreur": "Données invalides",
+ "details": {"capacite": "Entier compris entre 1 et 500 attendu"}}
+\end{verbatim}
+
+\textbf{Code en double} : création d'une salle de code \texttt{A101}
+
+\begin{verbatim}
+409 Conflict
+{"erreur": "Le code A101 est déjà utilisé"}
+\end{verbatim}
+
+\textbf{Modification partielle} : \texttt{PATCH\ /api/salles/3} avec
+\texttt{\{"statut":"maintenance"\}} renvoie 200 et la salle B201 avec le
+statut \texttt{maintenance}.
+
+\textbf{Suppression d'une salle réservée} :
+\texttt{DELETE\ /api/salles/2}
+
+\begin{verbatim}
+409 Conflict
+{"erreur": "Suppression impossible : la salle est réservée"}
+\end{verbatim}
+
+Équivalent en ligne de commande :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{curl}\NormalTok{ http://127.0.0.1:5000/api/salles/1}
+\ExtensionTok{curl} \AttributeTok{{-}X}\NormalTok{ POST http://127.0.0.1:5000/api/salles }\AttributeTok{{-}H} \StringTok{"Content{-}Type: application/json"} \DataTypeTok{\textbackslash{}}
+     \AttributeTok{{-}d} \StringTok{\textquotesingle{}\{"code":"C301","batiment":"Bâtiment C","capacite":50\}\textquotesingle{}}
+\ExtensionTok{curl} \AttributeTok{{-}X}\NormalTok{ DELETE http://127.0.0.1:5000/api/salles/2}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{captures-duxe9cran-commentuxe9es}{%
+\section{Captures d'écran
+commentées}\label{captures-duxe9cran-commentuxe9es}}
+
+\textbf{Liste des salles} (\texttt{/salles}). Le template
+\texttt{liste.html} hérite de \texttt{base.html} (héritage Jinja). Les
+statuts sont affichés avec une couleur selon leur valeur.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/01-liste-salles.png}
+\caption{Liste des salles}
+\end{figure}
+
+\textbf{Filtre par bâtiment} (\texttt{/salles?batiment=Bâtiment\ B}). Le
+paramètre de requête est lu par la vue et appliqué à la requête
+SQLAlchemy.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/02-filtre-batiment.png}
+\caption{Filtre par bâtiment}
+\end{figure}
+
+\textbf{Détail d'une salle} (\texttt{/salles/2}). Si l'identifiant
+n'existe pas, la vue renvoie une erreur 404 (\texttt{get\_or\_404}).
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/03-detail-salle.png}
+\caption{Détail d'une salle}
+\end{figure}
+
+\textbf{Réponse JSON de l'API} (\texttt{/api/salles/1}). L'option
+\texttt{ensure\_ascii=False} conserve les accents dans le JSON.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/04-api-salle-json.png}
+\caption{Réponse JSON de l'API}
+\end{figure}
+
+\hypertarget{tests}{%
+\section{Tests}\label{tests}}
+
+\texttt{pytest\ -v} exécute \textbf{13 tests} : tous passent. Chaque
+test utilise une base SQLite \textbf{en mémoire}, créée par la fabrique
+d'application.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Test
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vérifie
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{test\_liste}, \texttt{test\_filtres} & Liste complète et filtres
+par bâtiment, statut, capacité \\
+\texttt{test\_consulter}, \texttt{test\_introuvable} & Consultation
+(200) et salle inconnue (404) \\
+\texttt{test\_creer} & Création (201) \\
+\texttt{test\_creer\_invalide}, \texttt{test\_creer\_sans\_json} &
+Données invalides et corps absent (422) \\
+\texttt{test\_code\_en\_double} & Unicité du code (409) \\
+\texttt{test\_patch}, \texttt{test\_put\_remplace} & Modification
+partielle et remplacement \\
+\texttt{test\_supprimer} & Suppression (204) \\
+\texttt{test\_supprimer\_salle\_reservee\_409} & Règle métier : salle
+réservée non supprimable \\
+\texttt{test\_pages\_web} & Pages HTML accessibles \\
+\end{longtable}
+
+\hypertarget{limites}{%
+\section{Limites}\label{limites}}
+
+\begin{itemize}
+\tightlist
+\item
+  Pas d'authentification ni de gestion des droits : toute personne qui
+  accède à l'API peut modifier les salles.
+\item
+  Pas de gestion des réservations (hors du périmètre du TP) : le statut
+  \texttt{reservee} est un simple champ.
+\item
+  Pas de migrations de base de données (Flask-Migrate ou Alembic
+  seraient ajoutés en production).
+\item
+  Les équipements sont stockés dans une chaîne séparée par des virgules,
+  ce qui est simple mais interdit les noms contenant une virgule (ils
+  sont refusés à la validation). Une table séparée serait plus
+  rigoureuse.
+\item
+  Le serveur de développement de Flask ne doit pas être utilisé en
+  production : on utiliserait Gunicorn ou Waitress derrière un serveur
+  web.
+\item
+  Pas de pagination des résultats de l'API.
+\end{itemize}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+Flask permet de construire rapidement une application organisée à partir
+de peu de composants : Blueprints pour séparer web et API, application
+factory pour la testabilité, SQLAlchemy pour la persistance et
+Flask-RESTful pour exposer des ressources. Sa légèreté impose en
+contrepartie de faire soi-même des choix que d'autres frameworks (comme
+Django) font à notre place, par exemple la validation, la structure du
+projet et l'administration. Ici, isoler la validation dans
+\texttt{services.py} et adopter un format d'erreur unique rend l'API
+prévisible et testable.
+
+\hypertarget{ruxe9fuxe9rences}{%
+\section{Références}\label{ruxe9fuxe9rences}}
+
+\begin{itemize}
+\tightlist
+\item
+  Cours 3 -- Flask et les microframeworks web, Dr C. A. Telmoud,
+  Université de Nouakchott, 2026-2027.
+\item
+  Flask -- Documentation officielle :
+  \url{https://flask.palletsprojects.com/}
+\item
+  Werkzeug : \url{https://werkzeug.palletsprojects.com/}
+\item
+  Jinja : \url{https://jinja.palletsprojects.com/}
+\item
+  Flask-RESTful : \url{https://flask-restful.readthedocs.io/}
+\item
+  Flask-SQLAlchemy : \url{https://flask-sqlalchemy.palletsprojects.com/}
+\item
+  Code du TP : dossier \texttt{cours3-flask/} de ce dépôt.
+\end{itemize}
+
+\end{document}

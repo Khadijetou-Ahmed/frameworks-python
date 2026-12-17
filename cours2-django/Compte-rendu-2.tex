@@ -1,0 +1,916 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Termes}
+  \setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{french}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{TeX Gyre Termes}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+% Préambule commun aux comptes rendus (compilation : XeLaTeX)
+% >>> Modifier ici le nom de l'étudiant <<<
+\newcommand{\etudiant}{Khadijetou Ahmed}
+\newcommand{\matricule}{C21293}
+
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{fvextra}
+\usepackage{newunicodechar}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{×}{\ensuremath{\times}}
+
+% Code : retour à la ligne automatique, taille réduite
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\footnotesize,frame=single,rulecolor=\color{gray!50},framesep=3pt}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+
+% Images : largeur et hauteur maximales
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.5\textheight 0.5\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\captionsetup{font=small,labelfont=bf}
+
+% Tableaux : interligne aéré, police réduite
+\renewcommand{\arraystretch}{1.25}
+\AtBeginEnvironment{longtable}{\small}
+
+% Titres de sections
+\titleformat{\section}{\Large\bfseries\color{blue!40!black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue!40!black}}{\thesubsection}{0.8em}{}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Introduction aux frameworks Python}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Conception d'une application web full-stack avec Django},
+  pdfauthor={Université de Nouakchott},
+  pdflang={fr},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large\bfseries Université de Nouakchott\par}
+{\large Faculté des Sciences et Techniques\par}
+{\large Département d'Informatique\par}
+\vspace{0.6cm}
+{\large Master Systèmes d'Information\par}
+{Année universitaire 2026-2027\par}
+\vspace{2cm}
+\rule{\linewidth}{0.8pt}\par\vspace{0.5cm}
+{\Large\bfseries Introduction aux frameworks Python\par}
+\vspace{0.4cm}
+{\huge\bfseries Compte rendu 2\par}
+\vspace{0.6cm}
+{\LARGE Conception d'une application web full-stack avec Django\par}
+\vspace{0.4cm}
+{\large\itshape Cours 2 : Philosophie, MVT, ORM, Middleware et Admin\par}
+\vspace{0.5cm}\rule{\linewidth}{0.8pt}\par
+\vfill
+\begin{tabular}{rl}
+\textbf{Réalisé par :} & \etudiant \\[0.4cm]
+\textbf{Matricule :} & \matricule \\[0.4cm]
+\textbf{Enseignant :} & Dr Cheikh Ahmed Telmoud \\[0.4cm]
+\textbf{Date :} & Décembre 2026 \\
+\end{tabular}
+\vspace{1.5cm}
+\end{titlepage}
+\pagenumbering{roman}
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\newpage
+\pagenumbering{arabic}
+
+\hypertarget{ruxe9sumuxe9}{%
+\section*{Résumé}\label{ruxe9sumuxe9}}
+\addcontentsline{toc}{section}{Résumé}
+
+Ce compte rendu étudie la conception d'une application web full-stack
+avec Django à partir d'un cas de gestion : une bibliothèque
+universitaire. Il rappelle l'historique et la philosophie du framework,
+définit le besoin métier et les acteurs, puis décrit l'architecture MVT
+et le cycle d'une requête. Un modèle de données de cinq entités est
+présenté, ainsi que le rôle de l'ORM, des migrations et de l'interface
+d'administration. Deux middlewares personnalisés illustrent les
+traitements transversaux. Une mini-application, accompagnée de 18 tests
+automatisés, a été réalisée en suivant la démarche du tutoriel officiel
+; ses fonctionnalités sont documentées par des captures d'écran
+commentées. Le rapport s'achève sur les difficultés rencontrées, les
+limites et une conclusion.
+
+\textbf{Mots-clés} : Django, MVT, ORM, migrations, administration,
+middleware, application web.
+
+\hypertarget{introduction}{%
+\section*{Introduction}\label{introduction}}
+\addcontentsline{toc}{section}{Introduction}
+
+Le cours 2 présente Django comme un framework web complet, issu de
+besoins éditoriaux concrets et fondé sur les principes DRY, de couplage
+faible et de cohérence. Ce compte rendu met ces notions en pratique sur
+une application de gestion de bibliothèque.
+
+\textbf{Objectifs.} Il s'agit de (i) situer Django et sa philosophie ;
+(ii) modéliser un domaine de gestion avec au moins trois entités ; (iii)
+comprendre le rôle de l'ORM, des migrations, de l'Admin et des
+middlewares ; (iv) réaliser et tester une mini-application comprenant
+modèles, migrations, vues, templates et Admin.
+
+\textbf{Démarche et environnement.} L'application suit les étapes du
+tutoriel officiel (projet, application, modèles, migrations, vues,
+templates, Admin), adaptées au domaine choisi. Elle a été testée avec
+Python 3.13 et Django 5.2, sur SQLite. Les données sont fictives.
+
+\textbf{Plan.} La suite suit les points demandés : historique, besoin
+métier, MVT, modèle de données, ORM-migrations-Admin, middlewares,
+mini-application, captures commentées, difficultés, limites, conclusion,
+références.
+
+\hypertarget{historique-et-philosophie-de-django}{%
+\section{Historique et philosophie de
+Django}\label{historique-et-philosophie-de-django}}
+
+\textbf{Définition.} Django est un framework web Python de haut niveau,
+open source, \emph{full-stack} : il fournit dans un ensemble cohérent le
+routage, les vues, les templates, l'ORM, les formulaires,
+l'authentification, l'administration et les middlewares.
+
+\textbf{Historique} (d'après le cours 2 et le site officiel) :
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Date
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Étape
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2003 & Développement initial par l'équipe web du journal \emph{Lawrence
+Journal-World} (Kansas), pour produire rapidement des sites
+d'information. \\
+2003--2005 & Extraction et généralisation des composants réutilisés. \\
+Juillet 2005 & Publication en open source sous le nom Django. \\
+Septembre 2008 & Django 1.0, étape de maturité. \\
+Depuis & Évolution continue, gouvernance communautaire. \\
+\end{longtable}
+
+Cette origine explique les choix de Django : délais courts, sites riches
+en contenu, évolutions fréquentes, réutilisation de code fiable.
+
+\textbf{Philosophie} : développement rapide, \textbf{DRY}, couplage
+faible (\emph{loose coupling}), moins de code répétitif, « explicite
+vaut mieux qu'implicite », cohérence des conventions. La formule
+\emph{batteries included} résume l'idée : un projet dispose
+immédiatement d'une base fonctionnelle (ORM, Admin, authentification,
+sessions, sécurité, tests) sans assembler chaque brique séparément.
+
+\hypertarget{besoin-muxe9tier-et-acteurs}{%
+\section{Besoin métier et acteurs}\label{besoin-muxe9tier-et-acteurs}}
+
+\textbf{Cas de gestion choisi : une bibliothèque universitaire.}
+
+Besoin : gérer le catalogue des livres, les membres inscrits et les
+emprunts, en garantissant qu'on ne prête pas un livre dont tous les
+exemplaires sont sortis.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Acteur
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Besoins
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interface Django utilisée
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Lecteur / membre} & Rechercher un livre, voir sa disponibilité,
+emprunter & Vues et templates publics \\
+\textbf{Bibliothécaire} & Suivre les emprunts, enregistrer les retours &
+Vues publiques (\texttt{/emprunts/}) \\
+\textbf{Administrateur} & Gérer les référentiels (auteurs, catégories,
+livres, membres) & Django Admin \\
+\end{longtable}
+
+\textbf{Règles métier} : un livre ne peut être emprunté que s'il reste
+un exemplaire disponible ; la date de retour ne peut pas précéder la
+date d'emprunt ; l'ISBN et l'email d'un membre sont uniques ; on ne
+supprime pas un auteur, une catégorie, un livre ou un membre encore
+référencé (\texttt{on\_delete=PROTECT}).
+
+Question de conception du cours : \emph{quelles fonctions dans l'Admin,
+quelles dans des vues dédiées ?} Les référentiels (CRUD simple, réservé
+au personnel) vont dans l'Admin ; les parcours des lecteurs (recherche,
+emprunt) ont des vues dédiées.
+
+\hypertarget{architecture-mvt-et-cycle-dune-requuxeate}{%
+\section{Architecture MVT et cycle d'une
+requête}\label{architecture-mvt-et-cycle-dune-requuxeate}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Couche
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rôle
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dans le projet
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Model} & Structure des données, relations, règles du domaine,
+persistance via l'ORM & \texttt{bibliotheque/models.py} \\
+\textbf{View} & Reçoit la requête, orchestre le traitement, prépare la
+réponse & \texttt{bibliotheque/views.py} \\
+\textbf{Template} & Présentation HTML, héritage de gabarit &
+\texttt{bibliotheque/templates/} \\
+\end{longtable}
+
+La \emph{View} de Django joue un rôle proche du \emph{Controller} de MVC
+; la correspondance est fonctionnelle, pas nominale.
+
+\begin{figure}
+\centering
+\includegraphics{docs/schemas/mvt.png}
+\caption{Cycle d'une requête dans l'application}
+\end{figure}
+
+\textbf{Cycle commenté (page d'accueil \texttt{GET\ /})}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Le navigateur envoie la requête HTTP.
+\item
+  Elle traverse les \textbf{middlewares} (sécurité, sessions, CSRF,
+  authentification, puis nos deux middlewares).
+\item
+  Le \textbf{dispatcher d'URL} (\texttt{config/urls.py} puis
+  \texttt{bibliotheque/urls.py}) choisit la vue \texttt{liste\_livres}.
+\item
+  La vue interroge le modèle \texttt{Livre} via l'\textbf{ORM}, qui
+  génère le SQL.
+\item
+  La vue transmet le résultat au \textbf{template} \texttt{liste.html}
+  (qui hérite de \texttt{base.html}).
+\item
+  Le HTML devient une \texttt{HttpResponse} qui repasse par les
+  middlewares \textbf{dans l'ordre inverse}, puis revient au client.
+\end{enumerate}
+
+\textbf{Structure du projet} (un projet, une application) :
+
+\begin{verbatim}
+cours2-django/
+├── manage.py
+├── config/                  # projet : settings.py, urls.py
+└── bibliotheque/            # application
+    ├── models.py  views.py  urls.py  admin.py  middleware.py
+    ├── migrations/0001_initial.py
+    ├── templates/bibliotheque/{base,liste,detail,emprunts}.html
+    ├── static/bibliotheque/style.css
+    ├── management/commands/seed.py
+    └── tests.py
+\end{verbatim}
+
+\hypertarget{moduxe8le-de-donnuxe9es}{%
+\section{Modèle de données}\label{moduxe8le-de-donnuxe9es}}
+
+Cinq entités et quatre relations :
+
+\begin{figure}
+\centering
+\includegraphics{docs/schemas/er.png}
+\caption{Modèle de données (diagramme entité-association)}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Relation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type Django
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Signification
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Auteur → Livre & \texttt{ForeignKey} (1-N) & Un auteur écrit plusieurs
+livres \\
+Catégorie → Livre & \texttt{ForeignKey} (1-N) & Une catégorie regroupe
+plusieurs livres \\
+Livre → Emprunt & \texttt{ForeignKey} (1-N) & Un livre est emprunté
+plusieurs fois \\
+Membre → Emprunt & \texttt{ForeignKey} (1-N) & Un membre effectue
+plusieurs emprunts \\
+\end{longtable}
+
+Extrait du modèle \texttt{Livre}, avec la règle de disponibilité écrite
+\textbf{une seule fois} (principe DRY) et réutilisée par les vues, les
+templates et l'Admin :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{class}\NormalTok{ Livre(models.Model):}
+\NormalTok{    titre }\OperatorTok{=}\NormalTok{ models.CharField(max\_length}\OperatorTok{=}\DecValTok{200}\NormalTok{)}
+\NormalTok{    isbn }\OperatorTok{=}\NormalTok{ models.CharField(}\StringTok{"ISBN"}\NormalTok{, max\_length}\OperatorTok{=}\DecValTok{13}\NormalTok{, unique}\OperatorTok{=}\VariableTok{True}\NormalTok{)}
+\NormalTok{    exemplaires }\OperatorTok{=}\NormalTok{ models.PositiveSmallIntegerField(default}\OperatorTok{=}\DecValTok{1}\NormalTok{)}
+\NormalTok{    auteur }\OperatorTok{=}\NormalTok{ models.ForeignKey(Auteur, on\_delete}\OperatorTok{=}\NormalTok{models.PROTECT, related\_name}\OperatorTok{=}\StringTok{"livres"}\NormalTok{)}
+\NormalTok{    categorie }\OperatorTok{=}\NormalTok{ models.ForeignKey(Categorie, on\_delete}\OperatorTok{=}\NormalTok{models.PROTECT, related\_name}\OperatorTok{=}\StringTok{"livres"}\NormalTok{)}
+
+    \AttributeTok{@property}
+    \KeywordTok{def}\NormalTok{ exemplaires\_disponibles(}\VariableTok{self}\NormalTok{):}
+\NormalTok{        en\_cours }\OperatorTok{=} \VariableTok{self}\NormalTok{.emprunts.}\BuiltInTok{filter}\NormalTok{(date\_retour\_\_isnull}\OperatorTok{=}\VariableTok{True}\NormalTok{).count()}
+        \ControlFlowTok{return} \VariableTok{self}\NormalTok{.exemplaires }\OperatorTok{{-}}\NormalTok{ en\_cours}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{orm-migrations-et-admin}{%
+\section{ORM, migrations et Admin}\label{orm-migrations-et-admin}}
+
+\hypertarget{orm-et-querysets}{%
+\subsection{ORM et QuerySets}\label{orm-et-querysets}}
+
+L'ORM permet de manipuler la base en Python. La recherche de la page
+d'accueil (\texttt{?q=alg}) s'écrit :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Livre.objects.select\_related(}\StringTok{"auteur"}\NormalTok{, }\StringTok{"categorie"}\NormalTok{).}\BuiltInTok{filter}\NormalTok{(titre\_\_icontains}\OperatorTok{=}\StringTok{"alg"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+SQL réellement généré (relevé avec \texttt{CaptureQueriesContext}) :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{SELECT} \OperatorTok{..}\NormalTok{. }\KeywordTok{FROM} \OtherTok{"bibliotheque\_livre"}
+\KeywordTok{INNER} \KeywordTok{JOIN} \OtherTok{"bibliotheque\_auteur"}    \KeywordTok{ON}\NormalTok{ (}\OtherTok{"bibliotheque\_livre"}\NormalTok{.}\OtherTok{"auteur\_id"} \OperatorTok{=} \OtherTok{"bibliotheque\_auteur"}\NormalTok{.}\OtherTok{"id"}\NormalTok{)}
+\KeywordTok{INNER} \KeywordTok{JOIN} \OtherTok{"bibliotheque\_categorie"} \KeywordTok{ON}\NormalTok{ (}\OtherTok{"bibliotheque\_livre"}\NormalTok{.}\OtherTok{"categorie\_id"} \OperatorTok{=} \OtherTok{"bibliotheque\_categorie"}\NormalTok{.}\OtherTok{"id"}\NormalTok{)}
+\KeywordTok{WHERE} \OtherTok{"bibliotheque\_livre"}\NormalTok{.}\OtherTok{"titre"} \KeywordTok{LIKE} \StringTok{\textquotesingle{}\%alg\%\textquotesingle{}} \KeywordTok{ESCAPE} \StringTok{\textquotesingle{}\textbackslash{}\textquotesingle{}}
+\KeywordTok{ORDER} \KeywordTok{BY} \OtherTok{"bibliotheque\_livre"}\NormalTok{.}\OtherTok{"titre"} \KeywordTok{ASC}
+\end{Highlighting}
+\end{Shaded}
+
+Points illustrés du cours : le QuerySet est \textbf{évalué à la demande}
+; \texttt{select\_related} charge l'auteur et la catégorie \textbf{dans
+la même requête} (jointure) et évite une requête supplémentaire par
+livre (problème « N+1 »).
+
+\hypertarget{migrations}{%
+\subsection{Migrations}\label{migrations}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ manage.py makemigrations bibliotheque   }\CommentTok{\# génère migrations/0001\_initial.py}
+\ExtensionTok{python}\NormalTok{ manage.py sqlmigrate bibliotheque 0001  }\CommentTok{\# affiche le SQL}
+\ExtensionTok{python}\NormalTok{ manage.py migrate                       }\CommentTok{\# applique à la base}
+\end{Highlighting}
+\end{Shaded}
+
+Sortie de \texttt{makemigrations} :
+
+\begin{verbatim}
+Migrations for 'bibliotheque':
+  bibliotheque/migrations/0001_initial.py
+    + Create model Auteur
+    + Create model Categorie
+    + Create model Membre
+    + Create model Livre
+    + Create model Emprunt
+\end{verbatim}
+
+Extrait du SQL produit par \texttt{sqlmigrate} (SQLite) :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{CREATE} \KeywordTok{TABLE} \OtherTok{"bibliotheque\_livre"}\NormalTok{ (}\OtherTok{"id"} \DataTypeTok{integer} \KeywordTok{NOT} \KeywordTok{NULL} \KeywordTok{PRIMARY} \KeywordTok{KEY}\NormalTok{ AUTOINCREMENT,}
+  \OtherTok{"titre"} \DataTypeTok{varchar}\NormalTok{(}\DecValTok{200}\NormalTok{) }\KeywordTok{NOT} \KeywordTok{NULL}\NormalTok{, }\OtherTok{"isbn"} \DataTypeTok{varchar}\NormalTok{(}\DecValTok{13}\NormalTok{) }\KeywordTok{NOT} \KeywordTok{NULL} \KeywordTok{UNIQUE}\NormalTok{, }\OperatorTok{..}\NormalTok{.,}
+  \OtherTok{"auteur\_id"}\NormalTok{ bigint }\KeywordTok{NOT} \KeywordTok{NULL} \KeywordTok{REFERENCES} \OtherTok{"bibliotheque\_auteur"}\NormalTok{ (}\OtherTok{"id"}\NormalTok{) }\OperatorTok{..}\NormalTok{.);}
+\end{Highlighting}
+\end{Shaded}
+
+La migration est \textbf{versionnée avec le code} : un autre poste
+exécute \texttt{migrate} pour obtenir le même schéma. Une migration peut
+affecter des données existantes ; en production elle doit être relue et
+testée.
+
+\hypertarget{interface-dadministration}{%
+\subsection{Interface
+d'administration}\label{interface-dadministration}}
+
+Chaque modèle est enregistré dans \texttt{bibliotheque/admin.py} avec
+\texttt{@admin.register}. La classe \texttt{LivreAdmin} personnalise la
+liste (colonnes dont la disponibilité calculée, filtres par catégorie et
+année, recherche par titre, ISBN et auteur). L'Admin est un outil de
+\textbf{back-office} : il ne remplace pas l'interface destinée aux
+lecteurs.
+
+\hypertarget{deux-middlewares-traitements-transversaux}{%
+\section{Deux middlewares (traitements
+transversaux)}\label{deux-middlewares-traitements-transversaux}}
+
+Un middleware enveloppe la vue : le code avant \texttt{get\_response}
+s'exécute à l'aller, le code après au retour. Nous en avons écrit deux
+(\texttt{bibliotheque/middleware.py}), déclarés dans \texttt{MIDDLEWARE}
+à la fin de la liste.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Middleware
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rôle
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Effet observable
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{ChronometreMiddleware} & Mesure le temps de traitement & En-tête
+de réponse \texttt{X-Temps-Reponse-ms} \\
+\texttt{JournalRequetesMiddleware} & Journalise méthode, chemin et
+statut & Ligne \texttt{GET\ /\ -\textgreater{}\ 200} dans la console \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{class}\NormalTok{ ChronometreMiddleware:}
+    \KeywordTok{def} \FunctionTok{\_\_init\_\_}\NormalTok{(}\VariableTok{self}\NormalTok{, get\_response):}
+        \VariableTok{self}\NormalTok{.get\_response }\OperatorTok{=}\NormalTok{ get\_response}
+
+    \KeywordTok{def} \FunctionTok{\_\_call\_\_}\NormalTok{(}\VariableTok{self}\NormalTok{, request):}
+\NormalTok{        debut }\OperatorTok{=}\NormalTok{ time.perf\_counter()}
+\NormalTok{        reponse }\OperatorTok{=} \VariableTok{self}\NormalTok{.get\_response(request)          }\CommentTok{\# appelle la suite de la chaîne}
+\NormalTok{        reponse[}\StringTok{"X{-}Temps{-}Reponse{-}ms"}\NormalTok{] }\OperatorTok{=} \SpecialStringTok{f"}\SpecialCharTok{\{}\NormalTok{(time.perf\_counter() }\OperatorTok{{-}}\NormalTok{ debut) }\OperatorTok{*} \DecValTok{1000}\SpecialCharTok{:.1f\}}\SpecialStringTok{"}
+        \ControlFlowTok{return}\NormalTok{ reponse}
+\end{Highlighting}
+\end{Shaded}
+
+Vérification en ligne de commande :
+\texttt{curl\ -I\ http://127.0.0.1:8000/} affiche l'en-tête
+\texttt{X-Temps-Reponse-ms}. Ces traitements sont \textbf{transversaux}
+: on ne les recopie pas dans chaque vue.
+
+Le projet bénéficie aussi des middlewares intégrés :
+\texttt{SecurityMiddleware}, \texttt{SessionMiddleware},
+\texttt{CsrfViewMiddleware} (protection CSRF des formulaires POST, d'où
+\texttt{\{\%\ csrf\_token\ \%\}} dans les templates),
+\texttt{AuthenticationMiddleware}, \texttt{MessageMiddleware}.
+L'\textbf{ordre} compte : exécution dans l'ordre de la liste à l'entrée,
+en sens inverse au retour.
+
+\hypertarget{mini-application-ruxe9alisuxe9e}{%
+\section{Mini-application
+réalisée}\label{mini-application-ruxe9alisuxe9e}}
+
+L'application suit la démarche du tutoriel officiel (projet,
+application, modèles, migrations, vues, templates, Admin) sur un domaine
+de gestion.
+
+\hypertarget{installation-et-lancement}{%
+\subsection{Installation et lancement}\label{installation-et-lancement}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ cours2{-}django}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ venv venv}
+\BuiltInTok{source}\NormalTok{ venv/bin/activate            }\CommentTok{\# Windows : venv\textbackslash{}Scripts\textbackslash{}activate}
+\ExtensionTok{pip}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ requirements.txt}
+\ExtensionTok{python}\NormalTok{ manage.py migrate}
+\ExtensionTok{python}\NormalTok{ manage.py seed               }\CommentTok{\# données fictives}
+\ExtensionTok{python}\NormalTok{ manage.py createsuperuser    }\CommentTok{\# pour l\textquotesingle{}Admin}
+\ExtensionTok{python}\NormalTok{ manage.py runserver}
+\end{Highlighting}
+\end{Shaded}
+
+Application : \url{http://127.0.0.1:8000/} -- Admin :
+\url{http://127.0.0.1:8000/admin/} -- Tests :
+\texttt{python\ manage.py\ test}.
+
+\hypertarget{routes}{%
+\subsection{Routes}\label{routes}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+URL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vue
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{/} & \texttt{liste\_livres} & Catalogue, recherche \texttt{?q=},
+filtre \texttt{?categorie=} \\
+\texttt{/livres/\textless{}id\textgreater{}/} & \texttt{detail\_livre} &
+Fiche, disponibilité, formulaire d'emprunt, historique \\
+\texttt{/livres/\textless{}id\textgreater{}/emprunter/} &
+\texttt{emprunter} & POST uniquement : crée un emprunt \\
+\texttt{/emprunts/} & \texttt{liste\_emprunts} & Liste des emprunts \\
+\texttt{/emprunts/\textless{}id\textgreater{}/rendre/} & \texttt{rendre}
+& POST uniquement : enregistre le retour \\
+\texttt{/admin/} & Django Admin & Gestion des référentiels \\
+\end{longtable}
+
+\hypertarget{tests}{%
+\subsection{Tests}\label{tests}}
+
+\texttt{python\ manage.py\ test} exécute \textbf{18 tests} (modèles,
+règles métier, vues, middlewares, Admin) : tous passent. Ils vérifient
+notamment :
+
+\begin{itemize}
+\tightlist
+\item
+  le refus d'un emprunt quand il ne reste aucun exemplaire ;
+\item
+  la libération d'un exemplaire au retour ;
+\item
+  le refus de \texttt{date\_retour} antérieure à \texttt{date\_emprunt}
+  ;
+\item
+  le \textbf{405} sur un GET vers une route réservée au POST ;
+\item
+  le \textbf{404} sur un livre inconnu ;
+\item
+  la présence de l'en-tête \texttt{X-Temps-Reponse-ms} et de la ligne de
+  journal \texttt{GET\ /\ -\textgreater{}\ 200} ;
+\item
+  la redirection vers la connexion pour un visiteur non authentifié sur
+  l'Admin.
+\end{itemize}
+
+\hypertarget{captures-commentuxe9es}{%
+\section{Captures commentées}\label{captures-commentuxe9es}}
+
+Toutes les captures proviennent de l'application en fonctionnement
+(données fictives).
+
+\textbf{Catalogue des livres} (\texttt{/}). Le template
+\texttt{liste.html} affiche les livres avec leur disponibilité calculée
+par la propriété \texttt{exemplaires\_disponibles}. Le formulaire GET
+alimente \texttt{request.GET} dans la vue.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/01-catalogue.png}
+\caption{Catalogue}
+\end{figure}
+
+\textbf{Recherche} (\texttt{/?q=alg}). Le QuerySet est filtré avec
+\texttt{icontains} sur le titre et sur le nom de l'auteur (insensible à
+la casse).
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/02-recherche.png}
+\caption{Recherche}
+\end{figure}
+
+\textbf{Emprunt réussi.} Après un POST, la vue crée l'\texttt{Emprunt},
+ajoute un message (framework \texttt{messages}, affiché par le template
+de base) et redirige (motif POST-redirect-GET). Le nombre d'exemplaires
+disponibles passe de 2 à 1.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/03-emprunt-reussi.png}
+\caption{Emprunt réussi}
+\end{figure}
+
+\textbf{Livre indisponible.} Le seul exemplaire est sorti : le
+formulaire d'emprunt disparaît. La règle est aussi appliquée côté modèle
+(\texttt{Emprunt.clean}), donc une requête POST forgée à la main est
+refusée également.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/04-livre-indisponible.png}
+\caption{Livre indisponible}
+\end{figure}
+
+\textbf{Liste des emprunts.} Le bouton « Marquer rendu » n'apparaît que
+pour les emprunts en cours.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/05-emprunts.png}
+\caption{Emprunts}
+\end{figure}
+
+\textbf{Administration -- connexion.} Page fournie par Django
+(\texttt{django.contrib.admin}), sans code de notre part.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/06-admin-connexion.png}
+\caption{Connexion à l'Admin}
+\end{figure}
+
+\textbf{Administration -- accueil.} Les cinq modèles apparaissent sous «
+Bibliothèque », avec les groupes et utilisateurs du module
+d'authentification.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/07-admin-accueil.png}
+\caption{Accueil de l'Admin}
+\end{figure}
+
+\textbf{Administration -- liste des livres.} Colonnes personnalisées
+(dont « Exemplaires disponibles »), filtres latéraux par catégorie et
+année, champ de recherche.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/08-admin-livres.png}
+\caption{Liste des livres dans l'Admin}
+\end{figure}
+
+\textbf{Administration -- formulaire d'un livre.} Formulaire généré
+automatiquement à partir du modèle : les clés étrangères deviennent des
+listes déroulantes et les contraintes (longueur, unicité) sont validées.
+
+\begin{figure}
+\centering
+\includegraphics{docs/captures/09-admin-livre-formulaire.png}
+\caption{Formulaire de livre dans l'Admin}
+\end{figure}
+
+\hypertarget{difficultuxe9s-rencontruxe9es-et-solutions}{%
+\section{Difficultés rencontrées et
+solutions}\label{difficultuxe9s-rencontruxe9es-et-solutions}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Difficulté
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Solution retenue
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{Model.save()} n'appelle pas les validations : un emprunt
+invalide pouvait être créé hors formulaire. & Appel de
+\texttt{full\_clean()} dans \texttt{Emprunt.save()} ; la règle de
+disponibilité est dans \texttt{clean()}. \\
+Où stocker le nombre d'exemplaires disponibles ? Un champ stocké risque
+de devenir incohérent avec les emprunts. & Valeur \textbf{calculée}
+(\texttt{exemplaires\ -\ emprunts\ non\ rendus}) : une seule source de
+vérité. \\
+Requêtes SQL multipliées dans la liste (une par livre pour l'auteur et
+la catégorie). & \texttt{select\_related("auteur",\ "categorie")}. \\
+Une URL de modification d'état (emprunter, rendre) ne doit pas être
+déclenchée par un simple lien. & Décorateur \texttt{@require\_POST}
+(réponse 405 sinon) et jeton CSRF dans les formulaires. \\
+Suppression accidentelle d'un auteur ou d'un livre référencé. &
+\texttt{on\_delete=PROTECT}. \\
+\end{longtable}
+
+\hypertarget{limites}{%
+\section{Limites}\label{limites}}
+
+\begin{itemize}
+\tightlist
+\item
+  Pas d'authentification pour les lecteurs : tout visiteur peut
+  emprunter au nom d'un membre. Un système réel lierait les membres aux
+  comptes utilisateurs.
+\item
+  Pas de gestion des retards ni des pénalités.
+\item
+  Base SQLite et \texttt{DEBUG\ =\ True} : adaptés au développement
+  uniquement. En production : PostgreSQL ou équivalent,
+  \texttt{DEBUG\ =\ False}, \texttt{ALLOWED\_HOSTS}, clé secrète via la
+  variable d'environnement \texttt{DJANGO\_SECRET\_KEY}, serveur
+  WSGI/ASGI.
+\item
+  Interface volontairement simple.
+\end{itemize}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+Django permet de passer rapidement d'un besoin de gestion à une
+application fonctionnelle : l'ORM et les migrations traduisent le modèle
+en base de données, l'Admin offre immédiatement un back-office, MVT
+sépare clairement données, traitement et présentation, et les
+middlewares prennent en charge les besoins transversaux. En
+contrepartie, il faut maîtriser les conventions du framework et l'ORM
+pour éviter les problèmes de performance, et prévoir seul le déploiement
+et la sécurité de l'exploitation. Django est un bon choix pour une
+application web structurée, riche en données, avec des fonctions métier
+et d'administration, ce qui est le cas de cette bibliothèque.
+
+\hypertarget{ruxe9fuxe9rences}{%
+\section{Références}\label{ruxe9fuxe9rences}}
+
+\begin{itemize}
+\tightlist
+\item
+  Cours 2 -- Django : le développement web full-stack, Dr C. A. Telmoud,
+  Université de Nouakchott, 2026-2027.
+\item
+  Documentation officielle : \url{https://docs.djangoproject.com/}
+\item
+  Tutoriel officiel :
+  \url{https://docs.djangoproject.com/en/stable/intro/tutorial01/}
+\item
+  Philosophie de conception :
+  \url{https://docs.djangoproject.com/en/stable/misc/design-philosophies/}
+\item
+  Présentation et sites utilisateurs :
+  \url{https://www.djangoproject.com/start/overview/}
+\item
+  Middleware :
+  \url{https://docs.djangoproject.com/en/stable/topics/http/middleware/}
+\item
+  Code du TP : dossier \texttt{cours2-django/} de ce dépôt.
+\end{itemize}
+
+\end{document}

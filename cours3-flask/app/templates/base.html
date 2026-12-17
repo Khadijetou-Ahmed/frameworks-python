@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Salles de cours{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><h1><a href="{{ url_for('salles.liste') }}">Gestion des salles de cours</a></h1>
+    <nav><a href="{{ url_for('salles.liste') }}">Salles</a> · <a href="/api/salles">API JSON</a></nav></header>
+  <main>{% block contenu %}{% endblock %}</main>
+  <footer>TP Flask – Cours 3 – Université de Nouakchott (données fictives)</footer>
+</body>
+</html>

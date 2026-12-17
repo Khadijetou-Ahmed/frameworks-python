@@ -1,0 +1,23 @@
+{% extends "bibliotheque/base.html" %}
+{% block titre %}Emprunts{% endblock %}
+{% block contenu %}
+<h2>Emprunts</h2>
+<table>
+  <thead><tr><th>Livre</th><th>Membre</th><th>Emprunté le</th><th>Rendu le</th><th></th></tr></thead>
+  <tbody>
+  {% for e in emprunts %}
+    <tr>
+      <td><a href="{% url 'detail_livre' e.livre.pk %}">{{ e.livre }}</a></td>
+      <td>{{ e.membre }}</td>
+      <td>{{ e.date_emprunt|date:"d/m/Y" }}</td>
+      <td>{{ e.date_retour|date:"d/m/Y"|default:"—" }}</td>
+      <td>{% if e.en_cours %}
+        <form method="post" action="{% url 'rendre' e.pk %}">{% csrf_token %}<button type="submit">Marquer rendu</button></form>
+      {% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">Aucun emprunt.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

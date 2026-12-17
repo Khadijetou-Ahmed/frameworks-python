@@ -1,0 +1,31 @@
+{% extends "bibliotheque/base.html" %}
+{% block titre %}Livres{% endblock %}
+{% block contenu %}
+<h2>Catalogue des livres</h2>
+<form method="get" class="filtres">
+  <input type="search" name="q" value="{{ q }}" placeholder="Titre ou auteur">
+  <select name="categorie">
+    <option value="">Toutes les catégories</option>
+    {% for c in categories %}
+    <option value="{{ c.pk }}" {% if categorie_id == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.nom }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filtrer</button>
+</form>
+<table>
+  <thead><tr><th>Titre</th><th>Auteur</th><th>Catégorie</th><th>Année</th><th>Disponibilité</th></tr></thead>
+  <tbody>
+  {% for livre in livres %}
+    <tr>
+      <td><a href="{% url 'detail_livre' livre.pk %}">{{ livre.titre }}</a></td>
+      <td>{{ livre.auteur }}</td>
+      <td>{{ livre.categorie }}</td>
+      <td>{{ livre.annee }}</td>
+      <td>{% if livre.est_disponible %}<span class="ok">{{ livre.exemplaires_disponibles }} / {{ livre.exemplaires }}</span>{% else %}<span class="ko">Indisponible</span>{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">Aucun livre trouvé.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

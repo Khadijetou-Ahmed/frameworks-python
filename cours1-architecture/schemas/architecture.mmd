@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph Clients["Clients (présentation)"]
+    W["Portail web étudiants"]
+    E["Espace enseignants"]
+    M["Application mobile"]
+    A["Tableau de bord administration"]
+  end
+  subgraph Back["Serveur applicatif"]
+    API["API REST (JSON/HTTP)<br/>routage · validation · authentification"]
+    subgraph Metier["Couche métier (services)"]
+      S1["Gestion des étudiants"]
+      S2["Gestion des notes"]
+      S3["Gestion des modules"]
+      S4["Calcul des moyennes et mentions"]
+    end
+  end
+  DB[("Base de données<br/>étudiants · modules · notes")]
+  W --> API
+  E --> API
+  M --> API
+  A --> API
+  API --> S1
+  API --> S2
+  API --> S3
+  S2 --> S4
+  S1 --> DB
+  S2 --> DB
+  S3 --> DB

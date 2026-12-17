@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titre %}Salle {{ salle.code }}{% endblock %}
+{% block contenu %}
+<h2>Salle {{ salle.code }}</h2>
+<ul>
+  <li><strong>Bâtiment :</strong> {{ salle.batiment }}</li>
+  <li><strong>Capacité :</strong> {{ salle.capacite }} places</li>
+  <li><strong>Statut :</strong> <span class="badge {{ salle.statut }}">{{ salle.statut }}</span></li>
+  <li><strong>Équipements :</strong> {{ equipements | join(', ') if equipements else 'aucun' }}</li>
+</ul>
+<p><a href="{{ url_for('salles.liste') }}">← Retour à la liste</a></p>
+{% endblock %}

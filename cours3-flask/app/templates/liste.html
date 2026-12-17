@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h2>Liste des salles</h2>
+<form method="get">
+  <label>Bâtiment :
+    <select name="batiment" onchange="this.form.submit()">
+      <option value="">Tous</option>
+      {% for b in batiments %}<option value="{{ b }}" {{ 'selected' if b == batiment }}>{{ b }}</option>{% endfor %}
+    </select></label>
+</form>
+<table>
+  <thead><tr><th>Code</th><th>Bâtiment</th><th>Capacité</th><th>Statut</th><th></th></tr></thead>
+  <tbody>
+  {% for s in salles %}
+    <tr><td>{{ s.code }}</td><td>{{ s.batiment }}</td><td>{{ s.capacite }}</td>
+        <td><span class="badge {{ s.statut }}">{{ s.statut }}</span></td>
+        <td><a href="{{ url_for('salles.detail', salle_id=s.id) }}">Détail</a></td></tr>
+  {% else %}
+    <tr><td colspan="5">Aucune salle.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

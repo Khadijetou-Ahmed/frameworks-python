@@ -1,0 +1,49 @@
+% Préambule commun aux comptes rendus (compilation : XeLaTeX)
+% >>> Modifier ici le nom de l'étudiant <<<
+\newcommand{\etudiant}{Khadijetou Ahmed}
+\newcommand{\matricule}{C21293}
+
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{fvextra}
+\usepackage{newunicodechar}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{×}{\ensuremath{\times}}
+
+% Code : retour à la ligne automatique, taille réduite
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\footnotesize,frame=single,rulecolor=\color{gray!50},framesep=3pt}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+
+% Images : largeur et hauteur maximales
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.5\textheight 0.5\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\captionsetup{font=small,labelfont=bf}
+
+% Tableaux : interligne aéré, police réduite
+\renewcommand{\arraystretch}{1.25}
+\AtBeginEnvironment{longtable}{\small}
+
+% Titres de sections
+\titleformat{\section}{\Large\bfseries\color{blue!40!black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue!40!black}}{\thesubsection}{0.8em}{}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Introduction aux frameworks Python}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}

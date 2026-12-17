@@ -1,0 +1,659 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Termes}
+  \setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{french}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{TeX Gyre Termes}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+% Préambule commun aux comptes rendus (compilation : XeLaTeX)
+% >>> Modifier ici le nom de l'étudiant <<<
+\newcommand{\etudiant}{Khadijetou Ahmed}
+\newcommand{\matricule}{C21293}
+
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{fvextra}
+\usepackage{newunicodechar}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{×}{\ensuremath{\times}}
+
+% Code : retour à la ligne automatique, taille réduite
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\footnotesize,frame=single,rulecolor=\color{gray!50},framesep=3pt}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+
+% Images : largeur et hauteur maximales
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.5\textheight 0.5\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\captionsetup{font=small,labelfont=bf}
+
+% Tableaux : interligne aéré, police réduite
+\renewcommand{\arraystretch}{1.25}
+\AtBeginEnvironment{longtable}{\small}
+
+% Titres de sections
+\titleformat{\section}{\Large\bfseries\color{blue!40!black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue!40!black}}{\thesubsection}{0.8em}{}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Introduction aux frameworks Python}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={API de gestion des notes avec FastAPI},
+  pdfauthor={Université de Nouakchott},
+  pdflang={fr},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large\bfseries Université de Nouakchott\par}
+{\large Faculté des Sciences et Techniques\par}
+{\large Département d'Informatique\par}
+\vspace{0.6cm}
+{\large Master Systèmes d'Information\par}
+{Année universitaire 2026-2027\par}
+\vspace{2cm}
+\rule{\linewidth}{0.8pt}\par\vspace{0.5cm}
+{\Large\bfseries Introduction aux frameworks Python\par}
+\vspace{0.4cm}
+{\huge\bfseries Compte rendu 4\par}
+\vspace{0.6cm}
+{\LARGE API de gestion des notes avec FastAPI\par}
+\vspace{0.4cm}
+{\large\itshape Cours 4 : FastAPI et les API modernes\par}
+\vspace{0.5cm}\rule{\linewidth}{0.8pt}\par
+\vfill
+\begin{tabular}{rl}
+\textbf{Réalisé par :} & \etudiant \\[0.4cm]
+\textbf{Matricule :} & \matricule \\[0.4cm]
+\textbf{Enseignant :} & Dr Cheikh Ahmed Telmoud \\[0.4cm]
+\textbf{Date :} & Décembre 2026 \\
+\end{tabular}
+\vspace{1.5cm}
+\end{titlepage}
+\pagenumbering{roman}
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\newpage
+\pagenumbering{arabic}
+
+\hypertarget{ruxe9sumuxe9}{%
+\section*{Résumé}\label{ruxe9sumuxe9}}
+\addcontentsline{toc}{section}{Résumé}
+
+Ce compte rendu présente une API de gestion des notes académiques
+développée avec FastAPI. Elle expose trois ressources (étudiants,
+modules, notes) avec 17 routes, des schémas de validation Pydantic pour
+les données entrantes et sortantes, des contrôles de cohérence (note
+comprise entre 0 et 20, identifiants valides, absence de doublons) et le
+calcul d'une moyenne pondérée avec mention. La documentation interactive
+(Swagger UI) est générée automatiquement à partir du code. L'API est
+testée par 13 scénarios automatisés. Le rapport décrit l'architecture,
+les routes, les schémas, les scénarios de test avec captures de Swagger,
+et les limites de la solution.
+
+\textbf{Mots-clés} : FastAPI, Pydantic, OpenAPI, Swagger UI, injection
+de dépendances, validation, API REST.
+
+\hypertarget{introduction}{%
+\section*{Introduction}\label{introduction}}
+\addcontentsline{toc}{section}{Introduction}
+
+Le cours 4 présente FastAPI comme un framework Python spécialisé dans la
+création d'API, fondé sur le typage Python, Pydantic pour la validation,
+l'injection de dépendances et la génération automatique de la
+documentation OpenAPI.
+
+\textbf{Objectif.} Développer une API de gestion des notes ou des
+résultats académiques, avec ses routes, ses schémas de validation et des
+captures de la documentation interactive.
+
+\textbf{Travail réalisé} (selon les consignes) : définition des
+ressources ; choix des routes et des méthodes HTTP ; schémas de
+validation des entrées et des sorties ; contrôles de cohérence ;
+lancement de l'application et capture de \texttt{/docs} ; scénarios de
+test.
+
+\textbf{Environnement.} Python 3.13, FastAPI 0.168, Pydantic 2.14,
+Uvicorn 0.57, pytest, httpx. Toutes les données sont fictives et
+stockées en mémoire.
+
+\textbf{Plan.} Ressources et architecture, routes, schémas de
+validation, contrôles de cohérence, documentation interactive, scénarios
+de test, comparaison avec Flask-RESTful, limites, conclusion,
+références.
+
+\hypertarget{ressources-et-architecture}{%
+\section{Ressources et architecture}\label{ressources-et-architecture}}
+
+\textbf{Ressources principales} : les \textbf{étudiants}, les
+\textbf{modules} (matières avec un coefficient) et les \textbf{notes}
+(valeur obtenue par un étudiant dans un module, pour une session).
+
+\begin{verbatim}
+app/
+├── main.py          # application FastAPI + inclusion des routeurs
+├── schemas.py       # modèles Pydantic (validation entrées/sorties)
+├── store.py         # stockage en mémoire + données fictives
+├── dependencies.py  # injection de dépendances (pagination, étudiant existant)
+└── routers/         # APIRouter : etudiants, modules, notes
+tests/test_api.py    # 13 scénarios de test (pytest)
+\end{verbatim}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Élément
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rôle
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{main.py} & Crée l'application (titre, description, version
+affichés dans Swagger) et inclut les trois routeurs. \\
+\texttt{routers/} & Un \texttt{APIRouter} par ressource, avec son
+préfixe et son étiquette (\texttt{tags}) pour regrouper les routes dans
+la documentation. \\
+\texttt{schemas.py} & Modèles Pydantic qui décrivent et valident les
+données. \\
+\texttt{dependencies.py} & Fonctions réutilisables injectées avec
+\texttt{Depends} : \texttt{pagination} et
+\texttt{etudiant\_existant}. \\
+\texttt{store.py} & Dictionnaires en mémoire et jeu de données fictives
+; fonction \texttt{get\_db()} injectée dans les routes. \\
+\end{longtable}
+
+\textbf{Choix : routes en \texttt{def} et non en \texttt{async\ def}.}
+Le stockage en mémoire est synchrone et il n'y a pas de pilote de base
+de données asynchrone. FastAPI exécute alors ces routes dans un pool de
+threads, sans bloquer la boucle d'événements. \texttt{async\ def} serait
+utile avec un pilote asynchrone ou des appels réseau.
+
+\hypertarget{routes-et-muxe9thodes-http}{%
+\section{Routes et méthodes HTTP}\label{routes-et-muxe9thodes-http}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0615}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2769}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3692}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0615}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2308}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Méthode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Route
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Succès
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Erreurs
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+GET & \texttt{/etudiants} & Lister (filtre \texttt{filiere}, pagination)
+& 200 & 422 \\
+POST & \texttt{/etudiants} & Créer un étudiant & 201 & 409, 422 \\
+GET & \texttt{/etudiants/\{id\}} & Consulter & 200 & 404 \\
+PUT & \texttt{/etudiants/\{id\}} & Remplacer & 200 & 404, 422 \\
+PATCH & \texttt{/etudiants/\{id\}} & Modifier partiellement & 200 & 404,
+422 \\
+DELETE & \texttt{/etudiants/\{id\}} & Supprimer & 204 & 404, 409 \\
+GET & \texttt{/etudiants/\{id\}/notes} & Notes d'un étudiant & 200 &
+404 \\
+GET & \texttt{/etudiants/\{id\}/moyenne} & Moyenne pondérée et mention &
+200 & 404 \\
+GET & \texttt{/modules} & Lister les modules & 200 & \\
+POST & \texttt{/modules} & Créer un module & 201 & 409, 422 \\
+GET & \texttt{/modules/\{code\}} & Consulter & 200 & 404 \\
+DELETE & \texttt{/modules/\{code\}} & Supprimer & 204 & 404, 409 \\
+GET & \texttt{/notes} & Lister (filtre \texttt{module\_code}) & 200 & \\
+POST & \texttt{/notes} & Enregistrer une note & 201 & 404, 409, 422 \\
+GET & \texttt{/notes/\{id\}} & Consulter & 200 & 404 \\
+PATCH & \texttt{/notes/\{id\}} & Corriger la valeur & 200 & 404, 422 \\
+DELETE & \texttt{/notes/\{id\}} & Supprimer & 204 & 404 \\
+\end{longtable}
+
+Les noms de routes désignent des ressources (noms au pluriel), et la
+méthode HTTP exprime l'action. Les sous-ressources
+\texttt{/etudiants/\{id\}/notes} et \texttt{/etudiants/\{id\}/moyenne}
+expriment la relation entre un étudiant et ses notes.
+
+\textbf{Calcul de la moyenne et mention.} Moyenne pondérée : somme (note
+× coefficient du module) divisée par la somme des coefficients. Mention
+: Très bien (≥ 16), Bien (≥ 14), Assez bien (≥ 12), Passable (≥ 10),
+Ajourné (en dessous de 10).
+
+\hypertarget{schuxe9mas-de-validation-pydantic}{%
+\section{Schémas de validation
+(Pydantic)}\label{schuxe9mas-de-validation-pydantic}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Schéma
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Champs et contraintes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{EtudiantCreate} & \texttt{nom} et \texttt{prenom} : 2 à 50
+caractères ; \texttt{email} : format valide (expression régulière) ;
+\texttt{filiere} : 2 à 50 caractères. \\
+\texttt{EtudiantUpdate} & Mêmes champs, tous optionnels (pour PATCH). \\
+\texttt{EtudiantOut} & Champs de l'étudiant + \texttt{id} (réponse). \\
+\texttt{ModuleCreate} & \texttt{code} au format \texttt{ABC123} (3
+lettres majuscules + 3 chiffres) ; \texttt{intitule} : 3 à 100
+caractères ; \texttt{coefficient} : supérieur à 0 et au plus 10. \\
+\texttt{NoteCreate} & \texttt{etudiant\_id} \textgreater{} 0 ;
+\texttt{module\_code} au format \texttt{ABC123} ; \texttt{valeur} entre
+0 et 20 ; \texttt{session} : \texttt{normale} (défaut) ou
+\texttt{rattrapage}. \\
+\texttt{NoteUpdate} & \texttt{valeur} entre 0 et 20. \\
+\texttt{MoyenneOut} & \texttt{etudiant\_id}, \texttt{nombre\_modules},
+\texttt{moyenne}, \texttt{mention}. \\
+\end{longtable}
+
+Extrait du schéma d'une note :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{class}\NormalTok{ NoteBase(BaseModel):}
+\NormalTok{    etudiant\_id: }\BuiltInTok{int} \OperatorTok{=}\NormalTok{ Field(gt}\OperatorTok{=}\DecValTok{0}\NormalTok{, examples}\OperatorTok{=}\NormalTok{[}\DecValTok{1}\NormalTok{])}
+\NormalTok{    module\_code: }\BuiltInTok{str} \OperatorTok{=}\NormalTok{ Field(pattern}\OperatorTok{=}\VerbatimStringTok{r"\^{}[A{-}Z]}\SpecialCharTok{\{3\}}\VerbatimStringTok{\textbackslash{}d}\SpecialCharTok{\{3\}}\VerbatimStringTok{$"}\NormalTok{, examples}\OperatorTok{=}\NormalTok{[}\StringTok{"FWK101"}\NormalTok{])}
+\NormalTok{    valeur: }\BuiltInTok{float} \OperatorTok{=}\NormalTok{ Field(ge}\OperatorTok{=}\DecValTok{0}\NormalTok{, le}\OperatorTok{=}\DecValTok{20}\NormalTok{, description}\OperatorTok{=}\StringTok{"Note comprise entre 0 et 20"}\NormalTok{)}
+\NormalTok{    session: Literal[}\StringTok{"normale"}\NormalTok{, }\StringTok{"rattrapage"}\NormalTok{] }\OperatorTok{=} \StringTok{"normale"}
+\end{Highlighting}
+\end{Shaded}
+
+Les routes déclarent \texttt{response\_model} : FastAPI filtre et valide
+aussi les \textbf{réponses}, et décrit le contrat dans la documentation
+OpenAPI.
+
+\hypertarget{contruxf4les-de-cohuxe9rence}{%
+\section{Contrôles de cohérence}\label{contruxf4les-de-cohuxe9rence}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Contrôle
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Réaction
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Donnée hors contrainte (note 20,5 ou −1, email invalide, code de module
+\texttt{abc}) & 422, produit automatiquement par Pydantic \\
+Étudiant ou module inexistant & 404 \\
+Note en double (même étudiant, module et session) & 409 \\
+Email d'étudiant ou code de module déjà utilisé & 409 \\
+Suppression d'un étudiant ayant des notes, ou d'un module référencé par
+des notes & 409 \\
+\end{longtable}
+
+\textbf{Injection de dépendances.} La dépendance
+\texttt{etudiant\_existant} vérifie l'existence de l'étudiant et lève
+une erreur 404 sinon. Elle est réutilisée par toutes les routes
+\texttt{/etudiants/\{id\}…}, au lieu de répéter la vérification
+(principe DRY). La dépendance \texttt{get\_db} fournit le stockage ; les
+tests la remplacent (\texttt{app.dependency\_overrides}) par un stockage
+de test indépendant.
+
+\hypertarget{lancement}{%
+\section{Lancement}\label{lancement}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ cours4{-}fastapi}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ venv venv}
+\BuiltInTok{source}\NormalTok{ venv/bin/activate          }\CommentTok{\# Windows : venv\textbackslash{}Scripts\textbackslash{}activate}
+\ExtensionTok{pip}\NormalTok{ install }\AttributeTok{{-}r}\NormalTok{ requirements.txt}
+\ExtensionTok{uvicorn}\NormalTok{ app.main:app }\AttributeTok{{-}{-}reload}
+\end{Highlighting}
+\end{Shaded}
+
+Swagger UI : \url{http://127.0.0.1:8000/docs} -- ReDoc :
+\url{http://127.0.0.1:8000/redoc} -- Schéma OpenAPI :
+\url{http://127.0.0.1:8000/openapi.json} -- Tests : \texttt{pytest\ -v}.
+
+\hypertarget{documentation-interactive-captures-commentuxe9es}{%
+\section{Documentation interactive : captures
+commentées}\label{documentation-interactive-captures-commentuxe9es}}
+
+FastAPI génère la documentation OpenAPI à partir des routes, des schémas
+et des annotations de type ; aucun fichier de documentation n'est écrit
+à la main.
+
+\textbf{Vue générale de Swagger UI} (\texttt{/docs}). Les routes sont
+regroupées par étiquettes (Étudiants, Modules, Notes, Accueil). La
+couleur indique la méthode HTTP. Le titre, la description et la version
+viennent de \texttt{main.py}. La section \emph{Schemas} en bas liste les
+modèles Pydantic.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=13cm]{docs/captures/01-swagger-vue-generale.png}
+\caption{Vue générale de Swagger UI}
+\end{figure}
+
+\textbf{Scénario réussi : moyenne d'un étudiant.} Exécution de
+\texttt{GET\ /etudiants/1/moyenne}. La réponse est 200 avec une moyenne
+de 14 et la mention « Bien » (calcul : (15 × 3 + 12,5 × 2) / 5 = 14).
+Swagger affiche aussi la commande \texttt{curl} équivalente.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=11cm]{docs/captures/02-scenario-moyenne-200.png}
+\caption{Scénario : moyenne d'un étudiant}
+\end{figure}
+
+\textbf{Scénario d'erreur : note hors bornes.} Exécution de
+\texttt{POST\ /notes} avec une valeur de 20,5. La réponse est 422 :
+Pydantic indique le champ en cause (\texttt{valeur}), le type d'erreur
+(\texttt{less\_than\_equal}) et la limite (20). Le code de la route
+n'est pas exécuté, car la validation a lieu avant.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth,height=11cm]{docs/captures/03-scenario-note-422.png}
+\caption{Scénario : note hors bornes}
+\end{figure}
+
+\hypertarget{scuxe9narios-de-test}{%
+\section{Scénarios de test}\label{scuxe9narios-de-test}}
+
+\texttt{pytest\ -v} exécute \textbf{13 scénarios} : tous passent. Chaque
+test utilise un stockage neuf, injecté à la place du stockage réel.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Scénario & Résultat attendu \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lister les étudiants & 200 \\
+Créer un étudiant valide & 201 \\
+Email invalide & 422 \\
+Étudiant 999 inexistant & 404 \\
+Note = 20,5 ou −1 & 422 \\
+Note valide & 201 \\
+Note en double (même étudiant, module, session) & 409 \\
+Module inconnu & 404 \\
+Moyenne de l'étudiant 1 : (15×3 + 12,5×2) / 5 & 14,0 \\
+Supprimer un étudiant ayant des notes & 409 \\
+Supprimer un étudiant sans notes & 204 \\
+Code de module \texttt{abc} & 422 \\
+Schéma OpenAPI disponible & 200 \\
+\end{longtable}
+
+\hypertarget{comparaison-avec-flask-restful-tp-3}{%
+\section{Comparaison avec Flask-RESTful (TP
+3)}\label{comparaison-avec-flask-restful-tp-3}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Aspect
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Flask-RESTful (TP 3)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+FastAPI (TP 4)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Validation & Écrite à la main dans \texttt{services.py}
+(\texttt{reqparse} déprécié) & Déclarative avec les types et Pydantic \\
+Documentation & À rédiger séparément & Générée automatiquement (OpenAPI,
+Swagger UI) \\
+Erreur de validation & Format d'erreur défini par nos soins & 422
+standard avec détail du champ \\
+Réutilisation & Fonctions utilitaires & Injection de dépendances
+(\texttt{Depends}) \\
+Modèle d'exécution & WSGI & ASGI \\
+Base de données & SQLAlchemy + SQLite & Stockage en mémoire (suffisant
+pour le TP) \\
+\end{longtable}
+
+Flask laisse plus de liberté mais demande de construire soi-même la
+validation et la documentation ; FastAPI les fournit à partir des
+annotations de type.
+
+\hypertarget{limites}{%
+\section{Limites}\label{limites}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Stockage en mémoire} : les données disparaissent à l'arrêt du
+  serveur et ne sont pas partagées entre plusieurs processus. Une vraie
+  base (avec SQLAlchemy ou un pilote asynchrone) serait nécessaire en
+  production.
+\item
+  \textbf{Pas d'authentification ni d'autorisation} : n'importe quel
+  client peut lire ou modifier les notes. Un système réel distinguerait
+  étudiants, enseignants et administration (OAuth2 ou jetons JWT, que
+  FastAPI sait gérer).
+\item
+  \textbf{Pas de journalisation ni de traçabilité} des modifications de
+  notes.
+\item
+  \textbf{Pas de gestion de la concurrence} (deux modifications
+  simultanées).
+\item
+  La pagination est simple (\texttt{skip}, \texttt{limit}) et sans total
+  de résultats.
+\end{itemize}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+FastAPI permet de décrire le contrat d'une API directement dans le code
+: les annotations de type et les schémas Pydantic valident les données,
+filtrent les réponses et alimentent la documentation interactive.
+L'injection de dépendances évite de répéter les contrôles communs et
+facilite les tests. L'API réalisée respecte les règles demandées (note
+comprise entre 0 et 20, champs obligatoires, identifiants valides) et
+ses 13 scénarios de test passent. Pour une utilisation réelle, il
+faudrait y ajouter une base de données persistante et
+l'authentification.
+
+\hypertarget{ruxe9fuxe9rences}{%
+\section{Références}\label{ruxe9fuxe9rences}}
+
+\begin{itemize}
+\tightlist
+\item
+  Cours 4 -- FastAPI et les API modernes, Dr C. A. Telmoud, Université
+  de Nouakchott, 2026-2027.
+\item
+  FastAPI -- Documentation : \url{https://fastapi.tiangolo.com/}
+\item
+  FastAPI -- Tutoriel : \url{https://fastapi.tiangolo.com/tutorial/}
+\item
+  FastAPI -- Dépendances :
+  \url{https://fastapi.tiangolo.com/tutorial/dependencies/}
+\item
+  FastAPI -- Async : \url{https://fastapi.tiangolo.com/async/}
+\item
+  Starlette : \url{https://www.starlette.io/}
+\item
+  Pydantic : \url{https://docs.pydantic.dev/}
+\item
+  Code du TP : dossier \texttt{cours4-fastapi/} de ce dépôt.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,24 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Bibliothèque{% endblock %} – Bibliothèque universitaire</title>
+  <link rel="stylesheet" href="{% static 'bibliotheque/style.css' %}">
+</head>
+<body>
+  <header>
+    <h1>Bibliothèque universitaire</h1>
+    <nav>
+      <a href="{% url 'liste_livres' %}">Livres</a>
+      <a href="{% url 'liste_emprunts' %}">Emprunts</a>
+      <a href="{% url 'admin:index' %}">Administration</a>
+    </nav>
+  </header>
+  <main>
+    {% for message in messages %}<p class="msg {{ message.tags }}">{{ message }}</p>{% endfor %}
+    {% block contenu %}{% endblock %}
+  </main>
+  <footer>TP Frameworks Python – Master Systèmes d'Information – données fictives</footer>
+</body>
+</html>

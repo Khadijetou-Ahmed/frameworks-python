@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor C as Client (navigateur)
+  participant MW as Middlewares
+  participant U as URL dispatcher
+  participant V as View
+  participant M as Model + ORM
+  participant DB as SQLite
+  participant T as Template
+  C->>MW: Requête HTTP GET /
+  MW->>U: request (chronomètre démarré)
+  U->>V: liste_livres(request)
+  V->>M: Livre.objects.filter(...)
+  M->>DB: SELECT ... FROM bibliotheque_livre
+  DB-->>M: lignes
+  M-->>V: QuerySet
+  V->>T: render(liste.html, contexte)
+  T-->>V: HTML
+  V-->>MW: HttpResponse
+  MW-->>C: Réponse + en-tête X-Temps-Reponse-ms

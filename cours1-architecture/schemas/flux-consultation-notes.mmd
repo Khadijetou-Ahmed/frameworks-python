@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor Etu as Étudiant
+  participant Web as Portail web
+  participant API as API REST
+  participant Val as Validation / Auth
+  participant Svc as Service notes
+  participant DB as Base de données
+  Etu->>Web: Clique sur « Mes notes »
+  Web->>API: GET /etudiants/1/notes
+  API->>Val: Vérifier identité et paramètres
+  Val-->>API: OK
+  API->>Svc: lister_notes(etudiant_id=1)
+  Svc->>DB: SELECT notes, modules WHERE etudiant_id = 1
+  DB-->>Svc: lignes
+  Svc-->>API: notes + coefficients
+  API-->>Web: 200 OK (JSON)
+  Web-->>Etu: Affiche le relevé

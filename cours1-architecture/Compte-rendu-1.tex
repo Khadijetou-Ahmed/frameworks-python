@@ -1,0 +1,634 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{TeX Gyre Termes}
+  \setmonofont[Scale=0.85]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{french}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{TeX Gyre Termes}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+% Préambule commun aux comptes rendus (compilation : XeLaTeX)
+% >>> Modifier ici le nom de l'étudiant <<<
+\newcommand{\etudiant}{Khadijetou Ahmed}
+\newcommand{\matricule}{C21293}
+
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\usepackage{fvextra}
+\usepackage{newunicodechar}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{caption}
+
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{×}{\ensuremath{\times}}
+
+% Code : retour à la ligne automatique, taille réduite
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere,fontsize=\footnotesize,frame=single,rulecolor=\color{gray!50},framesep=3pt}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+
+% Images : largeur et hauteur maximales
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.5\textheight 0.5\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\captionsetup{font=small,labelfont=bf}
+
+% Tableaux : interligne aéré, police réduite
+\renewcommand{\arraystretch}{1.25}
+\AtBeginEnvironment{longtable}{\small}
+
+% Titres de sections
+\titleformat{\section}{\Large\bfseries\color{blue!40!black}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue!40!black}}{\thesubsection}{0.8em}{}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Introduction aux frameworks Python}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Analyse architecturale d'un système d'information universitaire},
+  pdfauthor={Université de Nouakchott},
+  pdflang={fr},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large\bfseries Université de Nouakchott\par}
+{\large Faculté des Sciences et Techniques\par}
+{\large Département d'Informatique\par}
+\vspace{0.6cm}
+{\large Master Systèmes d'Information\par}
+{Année universitaire 2026-2027\par}
+\vspace{2cm}
+\rule{\linewidth}{0.8pt}\par\vspace{0.5cm}
+{\Large\bfseries Introduction aux frameworks Python\par}
+\vspace{0.4cm}
+{\huge\bfseries Compte rendu 1\par}
+\vspace{0.6cm}
+{\LARGE Analyse architecturale d'un système d'information universitaire\par}
+\vspace{0.4cm}
+{\large\itshape Cours 1 : Introduction et architectures logicielles\par}
+\vspace{0.5cm}\rule{\linewidth}{0.8pt}\par
+\vfill
+\begin{tabular}{rl}
+\textbf{Réalisé par :} & \etudiant \\[0.4cm]
+\textbf{Matricule :} & \matricule \\[0.4cm]
+\textbf{Enseignant :} & Dr Cheikh Ahmed Telmoud \\[0.4cm]
+\textbf{Date :} & Décembre 2026 \\
+\end{tabular}
+\vspace{1.5cm}
+\end{titlepage}
+\pagenumbering{roman}
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\newpage
+\pagenumbering{arabic}
+
+\hypertarget{ruxe9sumuxe9}{%
+\section*{Résumé}\label{ruxe9sumuxe9}}
+\addcontentsline{toc}{section}{Résumé}
+
+Ce compte rendu présente l'analyse architecturale d'un système
+d'information universitaire de gestion et de consultation des notes.
+Après avoir identifié les acteurs et les fonctionnalités principales, il
+propose une architecture en couches organisée autour d'une API REST
+consommée par plusieurs clients (portail web, espace enseignants,
+application mobile, tableau de bord). Un parcours utilisateur, la
+consultation des notes par un étudiant, est détaillé étape par étape.
+Les principes d'inversion de contrôle (IoC) et DRY sont illustrés à
+partir du code de l'API FastAPI réalisée au TP 4, et les ressources REST
+du système sont décrites avec leurs méthodes HTTP et leurs codes de
+statut. Le rapport se termine par les avantages et les limites de
+l'architecture retenue.
+
+\textbf{Mots-clés} : architecture logicielle, framework, IoC, DRY, REST,
+API, système d'information.
+
+\hypertarget{introduction}{%
+\section*{Introduction}\label{introduction}}
+\addcontentsline{toc}{section}{Introduction}
+
+Le cours 1 présente un framework comme une structure qui organise la
+construction, l'exécution et l'évolution d'une application. Ce compte
+rendu applique ces notions à un cas concret : un système d'information
+universitaire qui gère des étudiants, des modules et des notes.
+
+\textbf{Objectifs.} Il s'agit de (i) identifier les acteurs, les
+composants et leurs responsabilités ; (ii) représenter l'architecture et
+un flux de traitement par des schémas ; (iii) repérer les principes IoC
+et DRY dans un code réel ; (iv) identifier des ressources REST et les
+méthodes HTTP associées.
+
+\textbf{Démarche.} L'analyse est conceptuelle. Elle s'appuie sur l'API
+de gestion des notes réalisée au TP 4 (FastAPI), dont les 13 tests
+automatisés passent, pour fournir des exemples vérifiables.
+
+\textbf{Plan.} La suite suit les huit points demandés : présentation du
+système, acteurs et fonctionnalités, schéma d'architecture, parcours
+utilisateur, IoC et DRY, ressources REST, conclusion, références.
+
+\hypertarget{pruxe9sentation-du-systuxe8me-et-de-son-domaine}{%
+\section{Présentation du système et de son
+domaine}\label{pruxe9sentation-du-systuxe8me-et-de-son-domaine}}
+
+Le système étudié est un \textbf{système d'information universitaire de
+gestion et de consultation des notes}. Il s'agit du cas d'étude proposé
+en cours (portail étudiants, espace enseignants, application mobile,
+service de consultation des notes, tableau de bord d'administration).
+
+L'analyse est \textbf{conceptuelle} : elle décrit une architecture type
+de ce genre de système, sans prétendre décrire le fonctionnement interne
+d'un établissement réel. Pour ancrer l'analyse dans du concret, la
+partie « ressources REST » s'appuie sur l'API réalisée au TP 4
+(\texttt{cours4-fastapi/} du dépôt), dont les routes ont été testées.
+
+\textbf{Domaine} : enseignement supérieur, gestion de la scolarité. Le
+système répond aux besoins suivants :
+
+\begin{itemize}
+\tightlist
+\item
+  enregistrer les étudiants, les modules (matières) et leurs
+  coefficients ;
+\item
+  saisir et corriger les notes ;
+\item
+  calculer les moyennes pondérées et les mentions ;
+\item
+  permettre à chaque acteur de consulter les informations qui le
+  concernent.
+\end{itemize}
+
+\hypertarget{acteurs-et-fonctionnalituxe9s-principales}{%
+\section{Acteurs et fonctionnalités
+principales}\label{acteurs-et-fonctionnalituxe9s-principales}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Acteur
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fonctionnalités principales
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Étudiant} & Consulter ses notes, sa moyenne et sa mention, son
+profil. \\
+\textbf{Enseignant} & Saisir et corriger les notes de ses modules,
+consulter les listes d'étudiants. \\
+\textbf{Administration} & Gérer les étudiants et les modules, superviser
+via un tableau de bord. \\
+\textbf{Application mobile} (acteur système) & Consulter les notes via
+la même API que le portail web. \\
+\end{longtable}
+
+Les responsabilités métier se répartissent ainsi :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Données et règles métier} : étudiants, modules, notes ; calcul
+  des moyennes ; contrôles de cohérence (note comprise entre 0 et 20,
+  pas de doublon de note, pas de suppression d'un étudiant ayant des
+  notes).
+\item
+  \textbf{Présentation} : portail web, espace enseignants, application
+  mobile, tableau de bord.
+\item
+  \textbf{Échanges} : API exposant les ressources aux différents
+  clients.
+\end{itemize}
+
+\hypertarget{schuxe9ma-darchitecture-simplifiuxe9}{%
+\section{Schéma d'architecture
+simplifié}\label{schuxe9ma-darchitecture-simplifiuxe9}}
+
+\begin{figure}
+\centering
+\includegraphics{schemas/architecture.png}
+\caption{Architecture en couches du système d'information universitaire}
+\end{figure}
+
+\textbf{Lecture du schéma}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Quatre \textbf{clients} (portail web, espace enseignants, application
+  mobile, tableau de bord) ne communiquent jamais directement avec la
+  base de données.
+\item
+  Tous passent par une \textbf{API REST} unique (JSON sur HTTP). Elle
+  assure le routage, la validation des entrées et l'authentification.
+\item
+  La \textbf{couche métier} regroupe les services (étudiants, notes,
+  modules) et le calcul des moyennes et mentions.
+\item
+  La \textbf{base de données} persiste étudiants, modules et notes.
+\end{enumerate}
+
+Cette séparation en couches suit le principe de \textbf{séparation des
+responsabilités} : on peut changer l'interface mobile ou la base de
+données sans réécrire la logique métier.
+
+\hypertarget{un-parcours-utilisateur-et-son-flux-de-traitement}{%
+\section{Un parcours utilisateur et son flux de
+traitement}\label{un-parcours-utilisateur-et-son-flux-de-traitement}}
+
+\textbf{Parcours : un étudiant consulte ses notes depuis le portail
+web.}
+
+\begin{figure}
+\centering
+\includegraphics{schemas/flux-consultation-notes.png}
+\caption{Flux de traitement -- consultation des notes}
+\end{figure}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Étape
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & L'étudiant clique sur « Mes notes ». \\
+2 & Le navigateur envoie \texttt{GET\ /etudiants/1/notes} à l'API. \\
+3 & L'API vérifie l'identité et les paramètres (validation). Si
+l'étudiant n'existe pas, elle renvoie \textbf{404}. \\
+4 & Le service métier récupère les notes et les coefficients des
+modules. \\
+5 & La base de données renvoie les lignes correspondantes. \\
+6 & L'API renvoie \textbf{200 OK} avec une réponse JSON. \\
+7 & Le portail affiche le relevé à l'étudiant. \\
+\end{longtable}
+
+Ce flux correspond au cycle requête-réponse HTTP vu en cours : le client
+émet une requête, le framework la route vers la bonne fonction, qui
+s'appuie sur la couche métier puis sur les données, et la réponse
+retourne au client.
+
+\hypertarget{illustration-des-principes-ioc-et-dry}{%
+\section{Illustration des principes IoC et
+DRY}\label{illustration-des-principes-ioc-et-dry}}
+
+\hypertarget{inversion-de-contruxf4le-ioc}{%
+\subsection{Inversion de contrôle
+(IoC)}\label{inversion-de-contruxf4le-ioc}}
+
+Avec une bibliothèque, c'est \textbf{notre code qui appelle} la
+bibliothèque. Avec un framework, c'est \textbf{le framework qui appelle
+notre code} : il contrôle le flux d'exécution (réception de la requête,
+routage, appel de la bonne fonction, construction de la réponse).
+
+Illustration dans l'API du TP 4 : la fonction \texttt{consulter}
+n'appelle jamais elle-même la vérification de l'étudiant. Elle déclare
+simplement qu'elle en a besoin :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\AttributeTok{@router.get}\NormalTok{(}\StringTok{"/}\SpecialCharTok{\{etudiant\_id\}}\StringTok{"}\NormalTok{, response\_model}\OperatorTok{=}\NormalTok{EtudiantOut)}
+\KeywordTok{def}\NormalTok{ consulter(etu: }\BuiltInTok{dict} \OperatorTok{=}\NormalTok{ Depends(etudiant\_existant)):}
+    \ControlFlowTok{return}\NormalTok{ etu}
+\end{Highlighting}
+\end{Shaded}
+
+C'est FastAPI qui exécute \texttt{etudiant\_existant} \textbf{avant} la
+fonction, en lui fournissant \texttt{etudiant\_id} extrait de l'URL, et
+qui injecte le résultat. Ce mécanisme d'\textbf{injection de
+dépendances} est une forme d'IoC. Il a un second avantage : dans les
+tests, on peut remplacer le stockage par un stockage de test sans
+modifier le code des routes.
+
+\hypertarget{principe-dry-dont-repeat-yourself}{%
+\subsection{Principe DRY (Don't Repeat
+Yourself)}\label{principe-dry-dont-repeat-yourself}}
+
+Une même connaissance ne doit exister qu'à un seul endroit. Exemples
+relevés dans le système :
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Règle ou connaissance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Où elle est centralisée
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+« L'étudiant doit exister, sinon 404 » & Dépendance
+\texttt{etudiant\_existant}, réutilisée par toutes les routes
+\texttt{/etudiants/\{id\}…} \\
+Paramètres de pagination (\texttt{skip}, \texttt{limit}) & Dépendance
+\texttt{pagination}, partagée par les routes de liste \\
+Format et bornes des données (note de 0 à 20, email valide) & Modèles
+Pydantic (\texttt{schemas.py}) \\
+Calcul de la moyenne pondérée et de la mention & Une seule
+route/fonction \texttt{moyenne} \\
+\end{longtable}
+
+Sans DRY, la vérification d'existence serait recopiée dans chaque route
+: une modification de la règle exigerait de corriger tous les endroits,
+avec un risque d'oubli.
+
+\hypertarget{ressources-rest-et-muxe9thodes-http}{%
+\section{Ressources REST et méthodes
+HTTP}\label{ressources-rest-et-muxe9thodes-http}}
+
+Une API est \textbf{RESTful} lorsqu'elle expose des \textbf{ressources}
+identifiées par des URL et manipulées par les méthodes HTTP standard.
+Pour ce système, les ressources principales sont les \textbf{étudiants},
+les \textbf{modules} et les \textbf{notes}.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0877}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2807}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2807}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1404}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ressource
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Méthode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+URL
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Effet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Statuts
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Collection d'étudiants & GET & \texttt{/etudiants} & Lister (filtre
+\texttt{filiere}, pagination) & 200, 422 \\
+& POST & \texttt{/etudiants} & Créer & 201, 409, 422 \\
+Un étudiant & GET & \texttt{/etudiants/\{id\}} & Consulter & 200, 404 \\
+& PUT & \texttt{/etudiants/\{id\}} & Remplacer entièrement & 200, 404,
+422 \\
+& PATCH & \texttt{/etudiants/\{id\}} & Modifier partiellement & 200,
+404, 422 \\
+& DELETE & \texttt{/etudiants/\{id\}} & Supprimer & 204, 404, 409 \\
+Notes d'un étudiant & GET & \texttt{/etudiants/\{id\}/notes} & Lister
+ses notes & 200, 404 \\
+Moyenne d'un étudiant & GET & \texttt{/etudiants/\{id\}/moyenne} &
+Moyenne pondérée et mention & 200, 404 \\
+Collection de notes & POST & \texttt{/notes} & Enregistrer une note &
+201, 404, 409, 422 \\
+Une note & PATCH & \texttt{/notes/\{id\}} & Corriger la valeur & 200,
+404, 422 \\
+\end{longtable}
+
+Exemple de réponse (testé) pour \texttt{GET\ /etudiants/1/moyenne} :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{\{}\DataTypeTok{"etudiant\_id"}\FunctionTok{:} \DecValTok{1}\FunctionTok{,} \DataTypeTok{"nombre\_modules"}\FunctionTok{:} \DecValTok{2}\FunctionTok{,} \DataTypeTok{"moyenne"}\FunctionTok{:} \FloatTok{14.0}\FunctionTok{,} \DataTypeTok{"mention"}\FunctionTok{:} \StringTok{"Bien"}\FunctionTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Remarque.} Une API HTTP/JSON n'est pas automatiquement RESTful.
+Ici, les URL désignent des noms (ressources) et non des verbes, les
+méthodes HTTP portent l'action, et les codes de statut (201, 204, 404,
+409, 422) décrivent précisément le résultat. Les règles de cohérence
+(409 en cas de doublon ou de suppression d'une donnée référencée) sont
+documentées.
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+\textbf{Architecture retenue} : architecture en couches avec une API
+REST centrale, consommée par plusieurs clients (web, mobile,
+administration), s'appuyant sur une couche métier et une base de
+données.
+
+\textbf{Avantages observables}
+
+\begin{itemize}
+\tightlist
+\item
+  Un seul point d'accès aux données pour tous les clients : règles
+  métier cohérentes.
+\item
+  Les composants évoluent indépendamment (interface, logique, stockage).
+\item
+  Validation et documentation automatiques avec FastAPI (Swagger sur
+  \texttt{/docs}).
+\item
+  Testabilité : l'injection de dépendances permet de substituer le
+  stockage.
+\end{itemize}
+
+\textbf{Limites observables}
+
+\begin{itemize}
+\tightlist
+\item
+  L'API du TP 4 utilise un stockage \textbf{en mémoire} : les données
+  disparaissent à l'arrêt, ce qui convient à un exercice mais pas à la
+  production.
+\item
+  L'authentification et la gestion des droits (qui peut modifier une
+  note ?) ne sont pas implémentées : elles sont indispensables dans un
+  vrai système.
+\item
+  Une API centrale devient un point de défaillance unique et exige une
+  exploitation soignée (disponibilité, sécurité, performances).
+\item
+  Une architecture en couches peut sembler lourde pour un très petit
+  système.
+\end{itemize}
+
+\hypertarget{ruxe9fuxe9rences}{%
+\section{Références}\label{ruxe9fuxe9rences}}
+
+\begin{itemize}
+\tightlist
+\item
+  Cours 1 -- Introduction aux frameworks Python et architectures
+  logicielles, Dr C. A. Telmoud, Université de Nouakchott, 2026-2027.
+\item
+  Fowler, M. -- Architecture et conception logicielle :
+  \url{https://martinfowler.com/}
+\item
+  Microsoft -- Inversion of Control et injection de dépendances :
+  \url{https://learn.microsoft.com/}
+\item
+  FastAPI -- Dependencies :
+  \url{https://fastapi.tiangolo.com/tutorial/dependencies/}
+\item
+  MDN -- Méthodes de requête HTTP :
+  \url{https://developer.mozilla.org/fr/docs/Web/HTTP/Methods}
+\item
+  Fielding, R. -- \emph{Architectural Styles and the Design of
+  Network-based Software Architectures} (2000) :
+  \url{https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm}
+\item
+  REST API Tutorial : \url{https://restfulapi.net/}
+\item
+  Code du TP 4 : dossier \texttt{cours4-fastapi/} de ce dépôt.
+\end{itemize}
+
+\end{document}
